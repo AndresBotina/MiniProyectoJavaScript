@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página de inicio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Bienvenido</h1>
+        <h2 id="bienvenida"></h2>
+        <p>Has iniciado sesión correctamente.</p>
+        <button id="cerrarSesion">Cerrar sesión</button>
+
+    </div>
+
+    <div>
+        <h2>Registro de productos</h2>
+        <!-- Crear un formulario con al menos 15 campos sobre cualquier tema.
+        Utilizar querySelector y FormData para validar que no haya campos vacíos,
+        guardar la información en localStorage y mostrar los datos registrados. -->
+
+        <form name="formProductos">
+
+            <label>Nombre del producto</label>
+            <input type="text" name="nombre">
+
+            <label>Código</label>
+            <input type="text" name="codigo">
+
+            <label>Categoría</label>
+            <select name="categoria">
+                <option value="">Seleccione una categoría</option>
+                <option value="Tecnología">Tecnología</option>
+                <option value="Hogar">Hogar</option>
+                <option value="Ropa">Ropa</option>
+                <option value="Alimentos">Alimentos</option>
+                <option value="Juguetes">Juguetes</option>
+            </select>
+
+            <label>Marca</label>
+            <input type="text" name="marca">
+
+            <label>Modelo</label>
+            <input type="text" name="modelo">
+
+            <label>Precio</label>
+            <input type="number" name="precio">
+
+            <label>Cantidad</label>
+            <input type="number" name="cantidad">
+
+            <label>Proveedor</label>
+            <input type="text" name="proveedor">
+
+            <label>Teléfono del proveedor</label>
+            <input type="tel" name="telefonoProveedor">
+
+            <label>Correo del proveedor</label>
+            <input type="email" name="correoProveedor">
+
+            <label>Fecha de ingreso</label>
+            <input type="date" name="fechaIngreso">
+
+            <label>Garantía (meses)</label>
+            <input type="number" name="garantia">
+
+            <label>Ubicación en bodega</label>
+            <input type="text" name="ubicacion">
+
+            <label>Estado</label>
+            <select name="estado">
+                <option value="">Seleccione un estado</option>
+                <option value="Nuevo">Nuevo</option>
+                <option value="Usado">Usado</option>
+                <option value="Reacondicionado">Reacondicionado</option>
+            </select>
+
+            <label>Descripción</label>
+            <textarea name="descripcion"></textarea>
+
+            <button type="submit">Guardar producto</button>
+
+        </form>
+
+        <h2>Productos registrados</h2>
+        <div class="registros"></div>
+    </div>
+
+    <script src="js/inicio.js"></script>
+</body>
+</html>
