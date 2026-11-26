@@ -1,0 +1,488 @@
+/* ==========================================
+   TEMÁTICA: ARCADE RETRO
+   Personajes pixel art originales:
+   Byte (héroe), Zap, Fuego, Slime y Murci
+   ========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap");
+
+:root {
+    --fondo: #0d0b1f;
+    --tarjeta: #17143a;
+    --amarillo: #ffd23f;
+    --cian: #3ee7ff;
+    --rosa: #ff3ea5;
+    --verde: #5dff7a;
+    --naranja: #ff9a3c;
+    --morado: #b86bff;
+    --texto: #e8e6ff;
+    --error: #ff5577;
+    --pixel: "Press Start 2P", monospace;
+    --retro: "VT323", monospace;
+
+    /* ---------- PERSONAJES (SVG pixel art) ---------- */
+
+    /* Byte: el héroe cyan con antena, mueve los pies y la boca */
+    --byte: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect x='7' y='0' width='2' height='2' fill='%23ffd23f'><animate attributeName='opacity' values='1;0.2;1' dur='0.6s' repeatCount='indefinite'/></rect><rect x='7.5' y='2' width='1' height='2' fill='%233ee7ff'/><rect x='2' y='4' width='12' height='9' rx='3' fill='%233ee7ff'/><rect x='4' y='6' width='3' height='3' fill='white'/><rect x='9' y='6' width='3' height='3' fill='white'/><rect x='5' y='7' width='2' height='2' fill='%230d0b1f'/><rect x='10' y='7' width='2' height='2' fill='%230d0b1f'/><rect x='6' y='10' width='4' height='1' fill='%230d0b1f'><animate attributeName='height' values='1;2;1' dur='0.3s' repeatCount='indefinite'/></rect><rect x='3' y='13' width='3' height='2' fill='%233ee7ff'><animate attributeName='y' values='13;12;13' dur='0.3s' repeatCount='indefinite'/></rect><rect x='10' y='13' width='3' height='2' fill='%233ee7ff'><animate attributeName='y' values='12;13;12' dur='0.3s' repeatCount='indefinite'/></rect></svg>");
+
+    /* Zap: bicho rosado con púas, mueve los brazos */
+    --zap: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><g fill='%23ff3ea5'><rect x='3' y='4' width='10' height='9'/><rect x='3' y='2' width='2' height='2'/><rect x='7' y='1' width='2' height='3'/><rect x='11' y='2' width='2' height='2'/><rect x='4' y='13' width='2' height='2'/><rect x='10' y='13' width='2' height='2'/><rect x='1' y='7' width='2' height='2'><animate attributeName='y' values='7;5;7' dur='0.4s' repeatCount='indefinite'/></rect><rect x='13' y='7' width='2' height='2'><animate attributeName='y' values='5;7;5' dur='0.4s' repeatCount='indefinite'/></rect></g><rect x='5' y='6' width='2' height='2' fill='white'/><rect x='9' y='6' width='2' height='2' fill='white'/><rect x='4' y='5' width='3' height='1' fill='%230d0b1f'/><rect x='9' y='5' width='3' height='1' fill='%230d0b1f'/><rect x='5' y='10' width='6' height='2' fill='%230d0b1f'/><rect x='6' y='10' width='1' height='1' fill='white'/><rect x='9' y='10' width='1' height='1' fill='white'/></svg>");
+
+    /* Fuego: llama naranja que titila */
+    --fuego: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><polygon fill='%23ff9a3c' points='8,1 11,5 13,4 13,10 11,14 5,14 3,10 3,4 5,6'><animate attributeName='points' values='8,1 11,5 13,4 13,10 11,14 5,14 3,10 3,4 5,6;7,2 10,4 13,6 13,10 11,14 5,14 3,10 4,3 6,5;8,1 11,5 13,4 13,10 11,14 5,14 3,10 3,4 5,6' dur='0.5s' repeatCount='indefinite'/></polygon><polygon fill='%23ffd23f' points='8,6 10,9 10,12 6,12 6,9'/><rect x='6' y='9' width='1' height='2' fill='%230d0b1f'/><rect x='9' y='9' width='1' height='2' fill='%230d0b1f'/></svg>");
+
+    /* Slime: gota verde que parpadea y gotea */
+    --slime: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%235dff7a' d='M2 14 V9 Q2 3 8 3 Q14 3 14 9 V14 Z'/><rect x='11' y='13' width='1' height='2' fill='%235dff7a'><animate attributeName='height' values='1;3;1' dur='1s' repeatCount='indefinite'/></rect><rect x='4' y='5' width='2' height='1' fill='white' opacity='0.7'/><rect x='5' y='8' width='2' height='2' fill='%230d0b1f'><animate attributeName='height' values='2;2;0.4;2' keyTimes='0;0.8;0.9;1' dur='2.5s' repeatCount='indefinite'/></rect><rect x='9' y='8' width='2' height='2' fill='%230d0b1f'><animate attributeName='height' values='2;2;0.4;2' keyTimes='0;0.8;0.9;1' dur='2.5s' repeatCount='indefinite'/></rect><rect x='7' y='11' width='2' height='1' fill='%230d0b1f'/></svg>");
+
+    /* Murci: murciélago morado que aletea */
+    --murci: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><g fill='%23b86bff'><polygon points='6,7 1,5 2,9 4,8 6,10'><animate attributeName='points' values='6,7 1,5 2,9 4,8 6,10;6,7 1,10 2,13 4,11 6,10;6,7 1,5 2,9 4,8 6,10' dur='0.35s' repeatCount='indefinite'/></polygon><polygon points='10,7 15,5 14,9 12,8 10,10'><animate attributeName='points' values='10,7 15,5 14,9 12,8 10,10;10,7 15,10 14,13 12,11 10,10;10,7 15,5 14,9 12,8 10,10' dur='0.35s' repeatCount='indefinite'/></polygon><rect x='6' y='6' width='4' height='5'/><rect x='6' y='4' width='1' height='2'/><rect x='9' y='4' width='1' height='2'/></g><rect x='7' y='7' width='1' height='1' fill='%23ffd23f'/><rect x='8.5' y='7' width='1' height='1' fill='%23ffd23f'/></svg>");
+
+    /* ---------- POWER-UPS (SVG) ---------- */
+
+    --moneda: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><g transform='translate(8 0)'><g><animateTransform attributeName='transform' type='scale' values='1 1;0.15 1;1 1' dur='1s' repeatCount='indefinite'/><circle cx='0' cy='8' r='6' fill='%23ffd23f'/><rect x='-1' y='4' width='2' height='8' fill='%23e0a800'/></g></g></svg>");
+
+    --gema: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><polygon points='8,2 13,7 8,14 3,7' fill='%23ff3ea5'/><polygon points='8,2 10,7 8,14 6,7' fill='%23ff8fd0'/><rect x='11' y='1' width='2' height='2' fill='white'><animate attributeName='opacity' values='0;1;0' dur='1.2s' repeatCount='indefinite'/></rect></svg>");
+
+    --corazon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%23ff5577' d='M8 14 L2 8 V4 H4 V3 H6 V4 H7 V5 H9 V4 H10 V3 H12 V4 H14 V8 Z'><animate attributeName='opacity' values='1;0.5;1' dur='0.8s' repeatCount='indefinite'/></path><rect x='4' y='5' width='2' height='1' fill='white'/></svg>");
+
+    --estrella: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><polygon fill='%23ffd23f' points='8,1 10,6 15,6 11,9 13,15 8,11 3,15 5,9 1,6 6,6'><animate attributeName='fill' values='%23ffd23f;%23ffffff;%23ffd23f' dur='0.9s' repeatCount='indefinite'/></polygon></svg>");
+
+    --rayo: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><polygon fill='%235dff7a' points='9,1 3,9 7,9 6,15 13,6 9,6 10,1'><animate attributeName='opacity' values='1;0.3;1' dur='0.5s' repeatCount='indefinite'/></polygon></svg>");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ---------- FONDO DE ESTRELLAS ---------- */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 80px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    font-family: var(--retro);
+    font-size: 22px;
+    color: var(--texto);
+    background-color: var(--fondo);
+    /* 4 capas de estrellas con tamaños distintos para que no se vea en cuadrícula */
+    background-image:
+        radial-gradient(circle at 20% 30%, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 70% 60%, var(--cian) 1px, transparent 2px),
+        radial-gradient(circle at 40% 80%, var(--rosa) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 85% 15%, var(--amarillo) 1px, transparent 2px);
+    background-size: 97px 131px, 173px 157px, 211px 239px, 263px 199px;
+    animation: estrellas 60s linear infinite;
+}
+
+/* Cada capa avanza a una velocidad distinta (efecto profundidad) */
+@keyframes estrellas {
+    to {
+        background-position: -97px 0, -346px 0, -633px 0, -1052px 0;
+    }
+}
+
+/* Pantalla de TV vieja (líneas) */
+html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.18) 0 2px,
+        transparent 2px 4px
+    );
+}
+
+/* ---------- MARCADOR (SCORE) ---------- */
+
+@property --puntos {
+    syntax: "<integer>";
+    initial-value: 0;
+    inherits: false;
+}
+
+html::before {
+    content: "1UP  SCORE " counter(puntos);
+    counter-reset: puntos var(--puntos);
+    position: fixed;
+    top: 20px;
+    left: 24px;
+    z-index: 5;
+    padding: 10px 14px;
+    font-family: var(--pixel);
+    font-size: 12px;
+    color: var(--amarillo);
+    text-shadow: 0 0 8px var(--amarillo);
+    background: rgba(13, 11, 31, 0.8);
+    border: 2px solid var(--rosa);
+    border-radius: 10px;
+    animation: sumarPuntos 60s linear infinite;
+}
+
+@keyframes sumarPuntos {
+    to {
+        --puntos: 99990;
+    }
+}
+
+/* ---------- PERSECUCIÓN DE PERSONAJES ---------- */
+
+/* Byte corre por toda la pantalla, Zap y Fuego lo persiguen,
+   Slime salta a la derecha y Murci vuela a la izquierda */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--byte), var(--zap), var(--fuego), var(--slime), var(--murci);
+    background-size: 56px 56px, 52px 52px, 52px 52px, 48px 48px, 52px 52px;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.35));
+    animation: persecucion 30s ease-in-out infinite;
+}
+
+@keyframes persecucion {
+    0%   { background-position: 3vw 85vh,  4vw 42vh,  32vw 13vh, 78vw 62vh, 12vw 25vh; }
+    10%  { background-position: 22vw 91vh, 3vw 85vh,  4vw 42vh,  88vw 30vh, 25vw 60vh; }
+    20%  { background-position: 45vw 84vh, 22vw 91vh, 3vw 85vh,  72vw 22vh, 8vw 72vh; }
+    30%  { background-position: 68vw 91vh, 45vw 84vh, 22vw 91vh, 84vw 72vh, 20vw 15vh; }
+    40%  { background-position: 90vw 82vh, 68vw 91vh, 45vw 84vh, 70vw 45vh, 6vw 48vh; }
+    50%  { background-position: 92vw 50vh, 90vw 82vh, 68vw 91vh, 78vw 62vh, 12vw 25vh; }
+    60%  { background-position: 86vw 12vh, 92vw 50vh, 90vw 82vh, 88vw 30vh, 25vw 60vh; }
+    70%  { background-position: 60vw 5vh,  86vw 12vh, 92vw 50vh, 72vw 22vh, 8vw 72vh; }
+    80%  { background-position: 32vw 13vh, 60vw 5vh,  86vw 12vh, 84vw 72vh, 20vw 15vh; }
+    90%  { background-position: 4vw 42vh,  32vw 13vh, 60vw 5vh,  70vw 45vh, 6vw 48vh; }
+    100% { background-position: 3vw 85vh,  4vw 42vh,  32vw 13vh, 78vw 62vh, 12vw 25vh; }
+}
+
+/* Power-ups que suben flotando y se mecen */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--moneda), var(--gema), var(--corazon), var(--estrella), var(--rayo), var(--moneda), var(--gema);
+    background-size: 30px 30px;
+    background-repeat: no-repeat;
+    animation: powerups 18s linear infinite;
+}
+
+@keyframes powerups {
+    0%   { background-position: 8vw 110vh, 20vw 135vh, 34vw 120vh, 50vw 150vh, 64vw 115vh, 78vw 140vh, 92vw 125vh; }
+    50%  { background-position: 12vw 25vh, 16vw 50vh, 38vw 35vh, 46vw 65vh, 68vw 30vh, 74vw 55vh, 88vw 40vh; }
+    100% { background-position: 8vw -60vh, 20vw -35vh, 34vw -50vh, 50vw -20vh, 64vw -55vh, 78vw -30vh, 92vw -45vh; }
+}
+
+/* ---------- TARJETAS ---------- */
+
+.contenedor,
+.contenedor + div {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    padding: 36px 32px;
+    background: rgba(23, 20, 58, 0.94);
+    border: 4px solid var(--cian);
+    border-radius: 18px;
+    box-shadow:
+        0 0 0 4px var(--fondo),
+        8px 8px 0 4px var(--rosa),
+        0 0 30px rgba(62, 231, 255, 0.35);
+    animation:
+        aparecer 0.5s steps(5),
+        bordeNeon 8s linear infinite;
+}
+
+.contenedor + div {
+    max-width: 960px;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+}
+
+/* El borde va cambiando de color */
+@keyframes bordeNeon {
+    0%, 100% { border-color: var(--cian); }
+    20%      { border-color: var(--rosa); }
+    40%      { border-color: var(--amarillo); }
+    60%      { border-color: var(--verde); }
+    80%      { border-color: var(--morado); }
+}
+
+/* ---------- TEXTOS ---------- */
+
+h1,
+h2,
+h3 {
+    font-family: var(--pixel);
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Título con degradado arcoíris que se mueve */
+h1 {
+    margin: 0 0 28px;
+    font-size: 22px;
+    color: var(--amarillo);
+    background: linear-gradient(90deg, var(--amarillo), var(--rosa), var(--cian), var(--verde), var(--amarillo));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(3px 3px 0 #2a1f6b) drop-shadow(0 0 10px rgba(255, 62, 165, 0.6));
+    animation: arcoiris 4s linear infinite;
+}
+
+@keyframes arcoiris {
+    to {
+        background-position: 300% 0;
+    }
+}
+
+h2 {
+    margin: 0 0 24px;
+    font-size: 14px;
+    color: var(--cian);
+    text-shadow: 0 0 10px var(--cian);
+}
+
+#bienvenida {
+    font-size: 16px;
+    color: var(--texto);
+    text-shadow: none;
+}
+
+#bienvenida::before {
+    content: "PLAYER: ";
+    color: var(--verde);
+}
+
+p {
+    text-align: center;
+    margin: 20px 0 0;
+}
+
+a {
+    color: var(--cian);
+    text-decoration: none;
+    border-bottom: 2px dashed var(--cian);
+}
+
+a:hover {
+    color: var(--rosa);
+    border-color: var(--rosa);
+}
+
+/* ---------- FORMULARIOS ---------- */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    margin-top: 8px;
+    font-family: var(--pixel);
+    font-size: 10px;
+    color: var(--amarillo);
+}
+
+/* Cada etiqueta con un color distinto */
+label:nth-of-type(5n + 2) { color: var(--rosa); }
+label:nth-of-type(5n + 3) { color: var(--cian); }
+label:nth-of-type(5n + 4) { color: var(--verde); }
+label:nth-of-type(5n + 5) { color: var(--naranja); }
+
+label::before {
+    content: "▸ ";
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: var(--retro);
+    font-size: 22px;
+    color: var(--texto);
+    background: var(--fondo);
+    border: 3px solid #3a3577;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #6d68a8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px rgba(255, 62, 165, 0.25), 0 0 16px var(--rosa);
+    transform: scale(1.01);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+select {
+    cursor: pointer;
+}
+
+small {
+    min-height: 18px;
+    font-size: 18px;
+    color: var(--error);
+}
+
+/* ---------- BOTONES ---------- */
+
+button {
+    margin-top: 16px;
+    padding: 16px;
+    font-family: var(--pixel);
+    font-size: 12px;
+    color: var(--fondo);
+    background: var(--amarillo);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 6px 0 #b38a00;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+button:hover {
+    animation: latido 0.8s infinite;
+}
+
+button:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #b38a00;
+}
+
+@keyframes latido {
+    50% {
+        filter: brightness(1.15);
+        box-shadow: 0 6px 0 #b38a00, 0 0 20px var(--amarillo);
+    }
+}
+
+#cerrarSesion {
+    display: block;
+    margin: 24px auto 0;
+    color: var(--rosa);
+    background: transparent;
+    border: 3px solid var(--rosa);
+    box-shadow: 0 6px 0 #a3206a;
+}
+
+#cerrarSesion:active {
+    box-shadow: 0 0 0 #a3206a;
+}
+
+/* ---------- PRODUCTOS REGISTRADOS ---------- */
+
+.registros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.registros:empty::before {
+    content: "NO HAY PRODUCTOS - INSERT COIN";
+    grid-column: 1 / -1;
+    padding: 30px;
+    text-align: center;
+    font-family: var(--pixel);
+    font-size: 11px;
+    color: var(--amarillo);
+    border: 3px dashed #3a3577;
+    border-radius: 14px;
+    animation: parpadeo 1.2s steps(2) infinite;
+}
+
+@keyframes parpadeo {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Cada tarjeta de producto con su propio color */
+.producto {
+    --color: var(--amarillo);
+    padding: 20px;
+    background: var(--fondo);
+    border: 3px solid var(--color);
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.producto:nth-child(5n + 2) { --color: var(--rosa); }
+.producto:nth-child(5n + 3) { --color: var(--cian); }
+.producto:nth-child(5n + 4) { --color: var(--verde); }
+.producto:nth-child(5n + 5) { --color: var(--morado); }
+
+.producto:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 0 0 22px var(--color);
+}
+
+.producto h3 {
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: var(--color);
+}
+
+.producto p {
+    margin: 4px 0;
+    font-size: 20px;
+    text-align: left;
+}
+
+/* ---------- CELULAR ---------- */
+
+@media (max-width: 600px) {
+    body {
+        padding: 80px 14px;
+    }
+
+    .contenedor,
+    .contenedor + div {
+        padding: 28px 20px;
+    }
+
+    h1 {
+        font-size: 16px;
+    }
+}
+
+/* Para quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after,
+    html::before,
+    body::before,
+    body::after {
+        animation: none !important;
+    }
+}
